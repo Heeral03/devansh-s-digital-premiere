@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import './Hero.css';
 
 const Hero = ({ onNavigateSection }) => {
-  const [showReel, setShowReel] = useState(false);
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [loopNum, setLoopNum] = useState(0);
@@ -53,17 +52,6 @@ const Hero = ({ onNavigateSection }) => {
           I am <span className="typing-text">{text}</span>
           <span className="cursor">|</span>
         </p>
-        <div className="hero-cta fade-up" style={{ transitionDelay: '0.3s' }}>
-          <button onClick={() => setShowReel(true)} className="btn btn-primary">
-            Introduction Video
-          </button>
-          <button 
-            onClick={() => onNavigateSection && onNavigateSection('about')} 
-            className="btn btn-outline"
-          >
-            About Me
-          </button>
-        </div>
       </div>
 
       <div className="hero-visual z-0 fade-up">
@@ -78,20 +66,6 @@ const Hero = ({ onNavigateSection }) => {
       <div className="explore-hint fade-up" style={{ transitionDelay: '0.6s' }}>
         <span>Use top menu bar to explore sections</span>
       </div>
-
-      {showReel && (
-        <div className="showreel-modal" onClick={() => setShowReel(false)}>
-          <button className="modal-close">CLOSE [X]</button>
-          <div className="modal-video-wrapper" onClick={e => e.stopPropagation()}>
-            <iframe
-              src="https://www.youtube.com/embed/JNMSnsb30Q4?autoplay=1"
-              title="Devansh Pareek Showreel"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            ></iframe>
-          </div>
-        </div>
-      )}
     </section>
   );
 };

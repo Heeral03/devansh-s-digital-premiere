@@ -34,9 +34,8 @@ const reels = [
     num: '04',
     instaId: 'Dbv8UFZobdp',
     tag: 'Yodha Mind Collaboration',
-    
-    badge: 'Collaboration Reel with Yodha Mind',
-    
+    title: 'Yodha Mind Reel',
+    badge: 'Yodha Mind Collab',
     permalink: 'https://www.instagram.com/p/Dbv8UFZobdp/',
   },
   {
@@ -44,8 +43,8 @@ const reels = [
     num: '05',
     instaId: 'DbscgyFzn1c',
     tag: 'BigBreak India',
-    title: 'BigBreak India Spotlight I',
-    badge: 'Accepted for Collaboration with BigBreak India',
+    title: 'BigBreak Spotlight I',
+    badge: 'BigBreak India',
     permalink: 'https://www.instagram.com/p/DbscgyFzn1c/',
   },
   {
@@ -53,8 +52,8 @@ const reels = [
     num: '06',
     instaId: 'DbvaJ2mzsYT',
     tag: 'BigBreak India',
-    title: 'BigBreak India Spotlight II',
-    badge: 'Accepted for Collaboration with BigBreak India',
+    title: 'BigBreak Spotlight II',
+    badge: 'BigBreak India',
     permalink: 'https://www.instagram.com/p/DbvaJ2mzsYT/',
   },
   {
@@ -63,22 +62,23 @@ const reels = [
     instaId: 'DEAiBtGSiGM',
     tag: 'Featured Monologue',
     title: 'Digital Performance Reel',
+    badge: 'Performance Reel',
     permalink: 'https://www.instagram.com/p/DEAiBtGSiGM/',
   },
 ];
 
 const FilmsReels = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [filmIndex, setFilmIndex] = useState(0);
 
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % films.length);
+  const handleNextFilm = () => {
+    setFilmIndex((prev) => (prev + 1) % films.length);
   };
 
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + films.length) % films.length);
+  const handlePrevFilm = () => {
+    setFilmIndex((prev) => (prev - 1 + films.length) % films.length);
   };
 
-  const currentFilm = films[currentIndex];
+  const currentFilm = films[filmIndex];
 
   return (
     <section id="films" className="films-section">
@@ -87,8 +87,6 @@ const FilmsReels = () => {
 
         {/* Center-Aligned Monologue Stage */}
         <div className="centered-monologue-stage fade-up">
-          
-          {/* Header Info Above Video */}
           <div className="stage-info-header">
             <div className="stage-meta-badge">
               <span className="stage-num">{currentFilm.num} / 0{films.length}</span>
@@ -99,11 +97,10 @@ const FilmsReels = () => {
             <p className="stage-film-desc">{currentFilm.desc}</p>
           </div>
 
-          {/* Large Video Frame Container */}
           <div className="stage-video-container">
             <button 
               className="stage-nav-arrow arrow-left"
-              onClick={handlePrev}
+              onClick={handlePrevFilm}
               aria-label="Previous Monologue Video"
               title="Previous Video"
             >
@@ -119,14 +116,13 @@ const FilmsReels = () => {
                 allowFullScreen
                 loading="lazy"
               />
-              {/* Cinematic corner markers */}
               <span className="fc tl" /><span className="fc tr" />
               <span className="fc bl" /><span className="fc br" />
             </div>
 
             <button 
               className="stage-nav-arrow arrow-right"
-              onClick={handleNext}
+              onClick={handleNextFilm}
               aria-label="Next Monologue Video"
               title="Next Video"
             >
@@ -134,12 +130,8 @@ const FilmsReels = () => {
             </button>
           </div>
 
-          {/* Navigation Bar & Indicators */}
           <div className="stage-navigation-footer">
-            <button 
-              className="stage-text-btn"
-              onClick={handlePrev}
-            >
+            <button className="stage-text-btn" onClick={handlePrevFilm}>
               ← PREV MONOLOGUE
             </button>
 
@@ -147,21 +139,17 @@ const FilmsReels = () => {
               {films.map((film, idx) => (
                 <button
                   key={film.id}
-                  className={`stage-dot ${idx === currentIndex ? 'active' : ''}`}
-                  onClick={() => setCurrentIndex(idx)}
+                  className={`stage-dot ${idx === filmIndex ? 'active' : ''}`}
+                  onClick={() => setFilmIndex(idx)}
                   title={film.title}
                 />
               ))}
             </div>
 
-            <button 
-              className="stage-text-btn"
-              onClick={handleNext}
-            >
+            <button className="stage-text-btn" onClick={handleNextFilm}>
               NEXT MONOLOGUE →
             </button>
           </div>
-
         </div>
 
         {/* Section Divider */}
@@ -169,50 +157,42 @@ const FilmsReels = () => {
           <span className="films-divider-label">Instagram Reels &amp; Collaborations</span>
         </div>
 
-        {/* Premium Instagram Reels Grid */}
-        <div className="reels-grid fade-up">
-          {reels.map((r) => (
-            <div key={r.id} className="reel-card-item">
-              <div className="reel-card-header">
-                <div className="reel-num-badge">{r.num}</div>
-                <div className="reel-header-text">
-                  <span className="reel-tag-label">{r.tag}</span>
-                  {r.title && <h4 className="reel-card-title">{r.title}</h4>}
+        {/* 4-Card Horizontal Reel Carousel Grid */}
+        <div className="reels-horizontal-container fade-up">
+          <div className="reels-horizontal-track">
+            {reels.map((r) => (
+              <div key={r.id} className="reel-mini-card">
+                <div className="reel-mini-header">
+                  <span className="reel-mini-num">{r.num}</span>
+                  <div className="reel-mini-titles">
+                    <span className="reel-mini-tag">{r.badge}</span>
+                    <h4 className="reel-mini-title">{r.title}</h4>
+                  </div>
+                </div>
+
+                <div className="reel-mini-embed">
+                  <iframe
+                    src={`https://www.instagram.com/reel/${r.instaId}/embed/`}
+                    title={r.title}
+                    className="instagram-iframe-mini"
+                    scrolling="no"
+                    allowTransparency="true"
+                  />
+                </div>
+
+                <div className="reel-mini-footer">
+                  <a 
+                    href={r.permalink} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="reel-mini-btn"
+                  >
+                    Instagram ↗
+                  </a>
                 </div>
               </div>
-
-              {r.badge && (
-                <div className="reel-collab-badge">
-                  ★ {r.badge}
-                </div>
-              )}
-
-              {r.desc && (
-                <p className="reel-card-desc">{r.desc}</p>
-              )}
-
-              <div className="reel-embed-frame">
-                <iframe
-                  src={`https://www.instagram.com/reel/${r.instaId}/embed/`}
-                  title={r.title || r.tag}
-                  className="instagram-iframe"
-                  scrolling="no"
-                  allowTransparency="true"
-                />
-              </div>
-
-              <div className="reel-card-footer">
-                <a 
-                  href={r.permalink} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="reel-link-btn"
-                >
-                  Watch on Instagram ↗
-                </a>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
       </div>

@@ -53,6 +53,28 @@
   font-weight: 500;
 }
 
+/* About Actions & Introduction Video Button */
+.about-actions {
+  margin-top: 1.5rem;
+}
+
+.intro-video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.8rem;
+  border-radius: 30px;
+  box-shadow: 0 4px 20px rgba(224, 192, 128, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.intro-video-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(224, 192, 128, 0.35);
+}
+
 /* Actor's Truth Workshop Section */
 .actors-truth-section {
   margin-top: 4rem;
@@ -272,6 +294,31 @@
   max-height: 85vh;
   object-fit: contain;
   display: block;
+}
+
+/* Intro Video Modal Content */
+.intro-video-modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+}
+
+.modal-video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.modal-video-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 @keyframes fadeIn {

@@ -11,6 +11,7 @@ const workshopPhotos = [
 
 const About = () => {
   const [selectedImage, setSelectedImage] = useState(null);
+  const [showIntroVideo, setShowIntroVideo] = useState(false);
 
   return (
     <section id="about" className="section bg-secondary">
@@ -37,12 +38,21 @@ const About = () => {
               <p>
                 As Coordinator of <strong>Rendition</strong> (my college's premier acting club), I focus on shaping powerful narratives, directing energy, and pushing creative boundaries.
               </p>
+
+              <div className="about-actions">
+                <button 
+                  onClick={() => setShowIntroVideo(true)} 
+                  className="btn btn-primary intro-video-btn"
+                >
+                  ▶ Watch Introduction Video
+                </button>
+              </div>
             </div>
 
           </div>
         </div>
 
-        {/* Optimized Unlabeled Photo Collage Section */}
+        {/* Unlabeled Photo Collage Section */}
         <div className="actors-truth-section fade-up">
           <div className="actors-truth-header">
             <span className="actors-truth-badge">TRAINING</span>
@@ -73,7 +83,7 @@ const About = () => {
 
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Image Lightbox Modal */}
       {selectedImage && (
         <div className="workshop-modal-backdrop" onClick={() => setSelectedImage(null)}>
           <div className="workshop-modal-content collage-modal" onClick={(e) => e.stopPropagation()}>
@@ -82,6 +92,25 @@ const About = () => {
             </button>
             <div className="modal-img-container">
               <img src={selectedImage.src} alt={selectedImage.alt} className="workshop-modal-img" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Introduction Video Modal */}
+      {showIntroVideo && (
+        <div className="workshop-modal-backdrop" onClick={() => setShowIntroVideo(false)}>
+          <div className="intro-video-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="workshop-modal-close" onClick={() => setShowIntroVideo(false)}>
+              ✕
+            </button>
+            <div className="modal-video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/JNMSnsb30Q4?autoplay=1"
+                title="Devansh Pareek Introduction Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
             </div>
           </div>
         </div>
