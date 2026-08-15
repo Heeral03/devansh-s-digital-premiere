@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './Hero.css';
 
-const Hero = () => {
+const Hero = ({ onNavigateSection }) => {
   const [showReel, setShowReel] = useState(false);
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -45,7 +45,7 @@ const Hero = () => {
       <div className="hero-overlay"></div>
 
       <div className="hero-content z-10">
-        <p className="hero-pretitle fade-up"></p>
+        
         <h1 className="hero-title fade-up" style={{ transitionDelay: '0.1s' }}>
           Devansh Pareek.
         </h1>
@@ -56,6 +56,12 @@ const Hero = () => {
         <div className="hero-cta fade-up" style={{ transitionDelay: '0.3s' }}>
           <button onClick={() => setShowReel(true)} className="btn btn-primary">
             Introduction Video
+          </button>
+          <button 
+            onClick={() => onNavigateSection && onNavigateSection('about')} 
+            className="btn btn-outline"
+          >
+            About Me
           </button>
         </div>
       </div>
@@ -69,9 +75,8 @@ const Hero = () => {
         <div className="hero-gradient"></div>
       </div>
 
-      <div className="scroll-indicator fade-up" style={{ transitionDelay: '0.6s' }}>
-        <span>Scroll to Explore</span>
-        <div className="scroll-line"></div>
+      <div className="explore-hint fade-up" style={{ transitionDelay: '0.6s' }}>
+        <span>Use top menu bar to explore sections</span>
       </div>
 
       {showReel && (

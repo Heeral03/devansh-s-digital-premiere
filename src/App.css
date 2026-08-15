@@ -1,0 +1,128 @@
+/* src/App.css */
+
+.app-container {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  position: relative;
+}
+
+.app-container main {
+  width: 100vw;
+  min-height: 100vh;
+}
+
+/* Single View Section Overlay Container */
+.section-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(8, 10, 8, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding-top: 80px;
+  animation: sectionSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (max-width: 1024px) {
+  .section-overlay {
+    padding-top: 70px;
+  }
+}
+
+@keyframes sectionSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 5vw;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  background: rgba(8, 10, 8, 0.95);
+  backdrop-filter: blur(12px);
+  z-index: 950;
+}
+
+.section-title-label {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.back-to-home-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition-smooth);
+  border-radius: 2px;
+}
+
+.back-to-home-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+  background: rgba(235, 213, 171, 0.05);
+}
+
+.section-content-body {
+  flex: 1;
+  width: 100%;
+}
+
+.section-footer-bar {
+  padding: 3rem 5vw;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+/* Explore hint on hero */
+.explore-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 5vw;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 10;
+  opacity: 0.7;
+}
+
+.explore-hint::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background-color: var(--text-secondary);
+}

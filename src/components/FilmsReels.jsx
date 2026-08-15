@@ -1,111 +1,215 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import './FilmsReels.css';
 
 const films = [
   {
+    id: 'pyasa-monologue',
+    ytId: 's12wZIqclto',
+    num: '01',
+    tag: 'Featured Monologue',
+    title: 'Pyasa Movie Monologue',
+    desc: 'A raw moral statement on loneliness, cruelty, and systemic hypocrisy — prepared & shot in just 4 hours.',
+  },
+  {
     id: 'hamlet',
     ytId: '3g3MioCVho8',
-    num: '01',
+    num: '02',
     tag: 'Shakespeare',
     title: 'Hamlet',
-    desc: '"To be, or not to be…" Stripping away the theatricality to find the quiet, terrifying truth inside the prince\'s mind.',
+    desc: 'Stripping away theatricality to find truth in the prince\'s mind.',
   },
   {
     id: 'never-posted',
     ytId: 'B9p_xqOTKFM',
-    num: '02',
+    num: '03',
     tag: 'Classical Verse',
-    title: 'The Video I Never Posted',
-    desc: 'A performance held back — until now. Raw, unpolished, and completely honest.',
+    title: 'Unreleased Monologue',
+    desc: 'A raw, unpolished performance held back until now.',
   },
 ];
 
 const reels = [
   {
-    num: '03',
-    tag: 'Featured Monologue',
-    permalink: 'https://www.instagram.com/p/DEAiBtGSiGM/',
+    id: 'yodha-mind',
+    num: '04',
+    instaId: 'Dbv8UFZobdp',
+    tag: 'Yodha Mind Collaboration',
+    
+    badge: 'Collaboration Reel with Yodha Mind',
+    
+    permalink: 'https://www.instagram.com/p/Dbv8UFZobdp/',
   },
   {
-    num: '04',
-    tag: 'Act Snippet',
-    permalink: 'https://www.instagram.com/p/DRrZSmhk0m_/',
+    id: 'bigbreak-1',
+    num: '05',
+    instaId: 'DbscgyFzn1c',
+    tag: 'BigBreak India',
+    title: 'BigBreak India Spotlight I',
+    badge: 'Accepted for Collaboration with BigBreak India',
+    permalink: 'https://www.instagram.com/p/DbscgyFzn1c/',
+  },
+  {
+    id: 'bigbreak-2',
+    num: '06',
+    instaId: 'DbvaJ2mzsYT',
+    tag: 'BigBreak India',
+    title: 'BigBreak India Spotlight II',
+    badge: 'Accepted for Collaboration with BigBreak India',
+    permalink: 'https://www.instagram.com/p/DbvaJ2mzsYT/',
+  },
+  {
+    id: 'featured-monologue',
+    num: '07',
+    instaId: 'DEAiBtGSiGM',
+    tag: 'Featured Monologue',
+    title: 'Digital Performance Reel',
+    permalink: 'https://www.instagram.com/p/DEAiBtGSiGM/',
   },
 ];
 
 const FilmsReels = () => {
-  useEffect(() => {
-    if (window.instgrm) {
-      window.instgrm.Embeds.process();
-    } else {
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = '//www.instagram.com/embed.js';
-      document.body.appendChild(script);
-    }
-  }, []);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev + 1) % films.length);
+  };
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev - 1 + films.length) % films.length);
+  };
+
+  const currentFilm = films[currentIndex];
 
   return (
     <section id="films" className="films-section">
       <div className="films-ambient" />
-      <div className="container">
+      <div className="container centered-films-container">
 
-        {/* Header */}
-        <div className="section-header fade-up">
-          <h2 className="section-title">REELS &amp; FILMS</h2>
-          <p className="section-subtitle">
-            From classical stages to digital screens — every frame a confession.
-          </p>
-        </div>
-
-        {/* YouTube Films */}
-        <div className="films-grid fade-up">
-          {films.map((f) => (
-            <div key={f.id} className="film-card">
-              <div className="film-meta">
-                <span className="film-num">{f.num}</span>
-                <span className="film-tag">{f.tag}</span>
-              </div>
-              <div className="film-video-wrapper">
-                <iframe
-                  src={`https://www.youtube.com/embed/${f.ytId}?controls=1&rel=0&showinfo=0`}
-                  title={f.title}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
-                />
-                {/* Cinematic corners */}
-                <span className="fc tl" /><span className="fc tr" />
-                <span className="fc bl" /><span className="fc br" />
-              </div>
-              <div className="film-info">
-                <h3 className="film-title">{f.title}</h3>
-                <p className="film-desc">{f.desc}</p>
-              </div>
+        {/* Center-Aligned Monologue Stage */}
+        <div className="centered-monologue-stage fade-up">
+          
+          {/* Header Info Above Video */}
+          <div className="stage-info-header">
+            <div className="stage-meta-badge">
+              <span className="stage-num">{currentFilm.num} / 0{films.length}</span>
+              <span className="stage-tag">{currentFilm.tag}</span>
             </div>
-          ))}
+
+            <h3 className="stage-film-title">{currentFilm.title}</h3>
+            <p className="stage-film-desc">{currentFilm.desc}</p>
+          </div>
+
+          {/* Large Video Frame Container */}
+          <div className="stage-video-container">
+            <button 
+              className="stage-nav-arrow arrow-left"
+              onClick={handlePrev}
+              aria-label="Previous Monologue Video"
+              title="Previous Video"
+            >
+              ‹
+            </button>
+
+            <div className="stage-video-frame">
+              <iframe
+                key={currentFilm.id}
+                src={`https://www.youtube.com/embed/${currentFilm.ytId}?controls=1&rel=0&showinfo=0`}
+                title={currentFilm.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+              />
+              {/* Cinematic corner markers */}
+              <span className="fc tl" /><span className="fc tr" />
+              <span className="fc bl" /><span className="fc br" />
+            </div>
+
+            <button 
+              className="stage-nav-arrow arrow-right"
+              onClick={handleNext}
+              aria-label="Next Monologue Video"
+              title="Next Video"
+            >
+              ›
+            </button>
+          </div>
+
+          {/* Navigation Bar & Indicators */}
+          <div className="stage-navigation-footer">
+            <button 
+              className="stage-text-btn"
+              onClick={handlePrev}
+            >
+              ← PREV MONOLOGUE
+            </button>
+
+            <div className="stage-dots-group">
+              {films.map((film, idx) => (
+                <button
+                  key={film.id}
+                  className={`stage-dot ${idx === currentIndex ? 'active' : ''}`}
+                  onClick={() => setCurrentIndex(idx)}
+                  title={film.title}
+                />
+              ))}
+            </div>
+
+            <button 
+              className="stage-text-btn"
+              onClick={handleNext}
+            >
+              NEXT MONOLOGUE →
+            </button>
+          </div>
+
         </div>
 
-        {/* Divider */}
+        {/* Section Divider */}
         <div className="films-divider fade-up">
-          <span className="films-divider-label">Instagram Reels</span>
+          <span className="films-divider-label">Instagram Reels &amp; Collaborations</span>
         </div>
 
-        {/* Instagram Reels */}
+        {/* Premium Instagram Reels Grid */}
         <div className="reels-grid fade-up">
           {reels.map((r) => (
-            <div key={r.num} className="reel-column">
-              <div className="reel-meta">
-                <span className="reel-num">{r.num}</span>
-                <span>{r.tag}</span>
+            <div key={r.id} className="reel-card-item">
+              <div className="reel-card-header">
+                <div className="reel-num-badge">{r.num}</div>
+                <div className="reel-header-text">
+                  <span className="reel-tag-label">{r.tag}</span>
+                  {r.title && <h4 className="reel-card-title">{r.title}</h4>}
+                </div>
               </div>
-              <div className="reel-embed">
-                <blockquote
-                  className="instagram-media"
-                  data-instgrm-theme="dark"
-                  data-instgrm-permalink={r.permalink}
-                  data-instgrm-version="14"
+
+              {r.badge && (
+                <div className="reel-collab-badge">
+                  ★ {r.badge}
+                </div>
+              )}
+
+              {r.desc && (
+                <p className="reel-card-desc">{r.desc}</p>
+              )}
+
+              <div className="reel-embed-frame">
+                <iframe
+                  src={`https://www.instagram.com/reel/${r.instaId}/embed/`}
+                  title={r.title || r.tag}
+                  className="instagram-iframe"
+                  scrolling="no"
+                  allowTransparency="true"
                 />
+              </div>
+
+              <div className="reel-card-footer">
+                <a 
+                  href={r.permalink} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="reel-link-btn"
+                >
+                  Watch on Instagram ↗
+                </a>
               </div>
             </div>
           ))}

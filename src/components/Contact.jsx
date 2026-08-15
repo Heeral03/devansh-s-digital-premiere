@@ -1,7 +1,14 @@
 import React from 'react';
 import './Contact.css';
 
-const Contact = () => {
+const Contact = ({ onNavigateSection }) => {
+  const handleNav = (e, sectionId) => {
+    e.preventDefault();
+    if (onNavigateSection) {
+      onNavigateSection(sectionId);
+    }
+  };
+
   return (
     <section id="contact" className="section bg-secondary">
       <div className="container">
@@ -20,13 +27,13 @@ const Contact = () => {
             
             <div className="contact-links">
               <a 
-                href="https://www.instagram.com/pareekdevansh_" 
+                href="https://www.instagram.com/pareekshares_/" 
                 target="_blank" 
                 rel="noreferrer" 
                 className="contact-link"
               >
                 <span className="link-label">INSTAGRAM</span>
-                <span className="link-value">@pareekdevansh_</span>
+                <span className="link-value">@pareekshares_</span>
               </a>
               <a 
                 href="tel:+917677333444" 
@@ -60,10 +67,10 @@ const Contact = () => {
             </div>
             
             <div className="footer-nav">
-              <a href="#hero">Home</a>
-              <a href="#about">About</a>
-              <a href="#work">Showreel</a>
-              <a href="#headshots">Portraits</a>
+              <a href="#home" onClick={(e) => handleNav(e, 'home')}>Home</a>
+              <a href="#about" onClick={(e) => handleNav(e, 'about')}>About</a>
+              <a href="#showreel" onClick={(e) => handleNav(e, 'showreel')}>Showreel</a>
+              <a href="#headshots" onClick={(e) => handleNav(e, 'headshots')}>Portraits</a>
             </div>
             
             <div className="footer-bottom">
