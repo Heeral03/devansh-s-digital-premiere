@@ -1,27 +1,47 @@
 import React, { useState } from 'react';
+import ReactDOM from 'react-dom';
+import LightboxModal from './LightboxModal';
 import './About.css';
 
 const workshopPhotos = [
-  { id: 'saurabh', type: 'portrait', src: '/devansh/ActorsTruth/Saurabh.jpeg', alt: 'Actor\'s Truth Workshop with Saurabh Sachdeva' },
-  { id: 'mentor', type: 'portrait', src: '/devansh/ActorsTruth/Mentor.jpeg', alt: 'Actor\'s Truth Workshop Session' },
-  { id: 'group', type: 'landscape', src: '/devansh/ActorsTruth/Group.jpeg', alt: 'Actor\'s Truth Workshop Group' },
-  { id: 'group2', type: 'landscape', src: '/devansh/ActorsTruth/Group2.jpeg', alt: 'Actor\'s Truth Workshop Exercises' },
-  { id: 'fancydress', type: 'landscape', src: '/devansh/ActorsTruth/FancyDress.jpeg', alt: 'Actor\'s Truth Character Exploration' }
+  { id: 'saurabh', type: 'portrait', src: '/devansh/ActorsTruth/Saurabh.jpeg' },
+  { id: 'mentor', type: 'portrait', src: '/devansh/ActorsTruth/Mentor.jpeg' },
+  { id: 'group', type: 'landscape', src: '/devansh/ActorsTruth/Group.jpeg' },
+  { id: 'group2', type: 'landscape', src: '/devansh/ActorsTruth/Group2.jpeg' },
+  { id: 'fancydress', type: 'landscape', src: '/devansh/ActorsTruth/FancyDress.jpeg' }
 ];
 
+const mainBioPhoto = {
+  id: 'main-bio',
+  src: '/devansh/Headshots/FK004457.JPG'
+};
+
+const allAboutPhotos = [mainBioPhoto, ...workshopPhotos];
+
 const About = () => {
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
   const [showIntroVideo, setShowIntroVideo] = useState(false);
+
+  const openLightboxForPhoto = (photoObj) => {
+    const idx = allAboutPhotos.findIndex((p) => p.id === photoObj.id);
+    setLightboxIndex(idx >= 0 ? idx : 0);
+    setLightboxOpen(true);
+  };
 
   return (
     <section id="about" className="section bg-secondary">
       <div className="container">
 
         <div className="about-grid">
-          <div className="about-image-col fade-up">
+          <div 
+            className="about-image-col fade-up"
+            onClick={() => openLightboxForPhoto(mainBioPhoto)}
+            style={{ cursor: 'pointer' }}
+          >
             <img
-              src="/devansh/Headshots/FK004457.JPG"
-              alt="Devansh Portrait"
+              src={mainBioPhoto.src}
+              alt="Devansh Pareek"
               className="about-image"
             />
           </div>
@@ -70,12 +90,11 @@ const About = () => {
               <div 
                 key={photo.id} 
                 className={`collage-item type-${photo.type} item-${photo.id}`}
-                onClick={() => setSelectedImage(photo)}
+                onClick={() => openLightboxForPhoto(photo)}
+                style={{ cursor: 'pointer' }}
               >
-                <img src={photo.src} alt={photo.alt} loading="lazy" />
-                <div className="collage-overlay">
-                  <span>🔍 View</span>
-                </div>
+                <img src={photo.src} alt="Actor's Truth Workshop" loading="lazy" />
+                <div className="collage-overlay" />
               </div>
             ))}
           </div>
@@ -83,22 +102,17 @@ const About = () => {
 
       </div>
 
-      {/* Image Lightbox Modal */}
-      {selectedImage && (
-        <div className="workshop-modal-backdrop" onClick={() => setSelectedImage(null)}>
-          <div className="workshop-modal-content collage-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="workshop-modal-close" onClick={() => setSelectedImage(null)}>
-              ✕
-            </button>
-            <div className="modal-img-container">
-              <img src={selectedImage.src} alt={selectedImage.alt} className="workshop-modal-img" />
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Viewport-Fixed Reusable Lightbox Modal */}
+      <LightboxModal
+        isOpen={lightboxOpen}
+        images={allAboutPhotos}
+        currentIndex={lightboxIndex}
+        onClose={() => setLightboxOpen(false)}
+        onNavigate={(newIdx) => setLightboxIndex(newIdx)}
+      />
 
-      {/* Introduction Video Modal */}
-      {showIntroVideo && (
+      {/* Viewport-Fixed Introduction Video Modal Portal */}
+      {showIntroVideo && ReactDOM.createPortal(
         <div className="workshop-modal-backdrop" onClick={() => setShowIntroVideo(false)}>
           <div className="intro-video-modal-content" onClick={(e) => e.stopPropagation()}>
             <button className="workshop-modal-close" onClick={() => setShowIntroVideo(false)}>
@@ -113,7 +127,8 @@ const About = () => {
               ></iframe>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );
