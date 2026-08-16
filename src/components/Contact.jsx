@@ -69,8 +69,10 @@ const Contact = ({ onNavigateSection }) => {
             <div className="footer-nav">
               <a href="#home" onClick={(e) => handleNav(e, 'home')}>Home</a>
               <a href="#about" onClick={(e) => handleNav(e, 'about')}>About</a>
-              <a href="#showreel" onClick={(e) => handleNav(e, 'showreel')}>Showreel</a>
               <a href="#headshots" onClick={(e) => handleNav(e, 'headshots')}>Portraits</a>
+              <a href="#films" onClick={(e) => handleNav(e, 'films')}>Films</a>
+              <a href="#work" onClick={(e) => handleNav(e, 'work')}>Stage</a>
+              <a href="#gallery" onClick={(e) => handleNav(e, 'gallery')}>Gallery</a>
             </div>
             
             <div className="footer-bottom">

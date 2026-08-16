@@ -28,7 +28,7 @@ const Navbar = ({ activeSection = 'home', onSelectSection }) => {
     { num: '01', name: 'Home', id: 'home' },
     { num: '02', name: 'About', id: 'about' },
     { num: '03', name: 'Portraits', id: 'headshots' },
-    { num: '04', name: 'Films & Reels', id: 'films' },
+    { num: '04', name: 'Films', id: 'films' },
     { num: '05', name: 'Stage', id: 'work' },
     { num: '06', name: 'Gallery', id: 'gallery' },
     { num: '07', name: 'Contact', id: 'contact' }

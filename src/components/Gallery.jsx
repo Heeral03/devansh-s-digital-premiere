@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import LightboxModal from './LightboxModal';
 import './Gallery.css';
 
 const Gallery = () => {
-  const [selectedImage, setSelectedImage] = useState(null);
-  
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [currentImgIndex, setCurrentImgIndex] = useState(0);
+
   const images = [
     "1000065356.JPG", "1000065357.JPG", "1000065364.JPG", "1000088571.JPG", 
     "1000088574.JPG", "1000088577.JPG", "1000096028.JPG", "1000096029.JPG", 
@@ -15,10 +17,20 @@ const Gallery = () => {
     "IMG_5156.JPEG", "IMG_5168.JPEG", "IMG_5218.jpg", "IMG_6385.jpg"
   ];
 
+  const lightboxImages = images.map(src => ({
+    src: `/devansh/Act_Pictures/${src}`
+  }));
+
+  const openLightbox = (index) => {
+    setCurrentImgIndex(index);
+    setLightboxOpen(true);
+  };
+
   return (
-    <section id="gallery" className="section bg-secondary">
+    <section id="gallery" className="section gallery-section bg-secondary">
       <div className="container">
         
+        {/* Section Header */}
         <div className="section-header fade-up">
           <h2 className="section-title">THE ARCHIVE</h2>
           <p className="section-subtitle">
@@ -26,18 +38,18 @@ const Gallery = () => {
           </p>
         </div>
 
-        <div className="gallery-masonry">
+        {/* Aspect-Preserving Column Masonry Grid (Zero Cropping) */}
+        <div className="archive-masonry-container">
           {images.map((src, idx) => (
             <div 
-              key={idx} 
-              className="gallery-frame fade-up"
-              onClick={() => setSelectedImage(src)}
+              key={idx}
+              className="archive-masonry-card fade-up"
+              onClick={() => openLightbox(idx)}
+              style={{ animationDelay: `${(idx % 3) * 0.06}s` }}
             >
-              <div className="frame-inner">
-                <img src={`/devansh/Act_Pictures/${src}`} alt={`Act moment ${idx + 1}`} loading="lazy" />
-                <div className="frame-overlay">
-                  <span>View</span>
-                </div>
+              <div className="archive-card-frame">
+                <img src={`/devansh/Act_Pictures/${src}`} alt={`Archive image ${idx + 1}`} loading="lazy" />
+                <div className="archive-hover-glow"></div>
               </div>
             </div>
           ))}
@@ -45,12 +57,14 @@ const Gallery = () => {
 
       </div>
 
-      {selectedImage && (
-        <div className="lightbox-cinematic" onClick={() => setSelectedImage(null)}>
-          <button className="lightbox-close">CLOSE [X]</button>
-          <img src={`/devansh/Act_Pictures/${selectedImage}`} alt="Enlarged act" onClick={(e) => e.stopPropagation()} />
-        </div>
-      )}
+      {/* Viewport-fixed Lightbox Portal */}
+      <LightboxModal
+        isOpen={lightboxOpen}
+        images={lightboxImages}
+        currentIndex={currentImgIndex}
+        onClose={() => setLightboxOpen(false)}
+        onNavigate={(newIdx) => setCurrentImgIndex(newIdx)}
+      />
     </section>
   );
 };

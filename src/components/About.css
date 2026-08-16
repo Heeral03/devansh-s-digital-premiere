@@ -75,9 +75,191 @@
   box-shadow: 0 8px 25px rgba(224, 192, 128, 0.35);
 }
 
-/* Actor's Truth Workshop Section */
+/* ───────────────────────────────────────────────────────────── */
+/* Creative Character Roles Timeline Section                     */
+/* ───────────────────────────────────────────────────────────── */
+
+.character-timeline-section {
+  margin-top: 4.5rem;
+  padding-top: 4rem;
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+.timeline-header {
+  max-width: 800px;
+  margin: 0 auto 4rem auto;
+  text-align: center;
+}
+
+.timeline-badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  background: rgba(235, 213, 171, 0.08);
+  border: 1px solid rgba(235, 213, 171, 0.25);
+  border-radius: 20px;
+  font-family: var(--font-sans, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-gold, #ebd5ab);
+  margin-bottom: 1rem;
+}
+
+.timeline-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.timeline-sub-desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* Timeline Container & Central Line */
+.roles-timeline-container {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.timeline-central-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(235, 213, 171, 0.05) 0%,
+    rgba(235, 213, 171, 0.4) 15%,
+    rgba(235, 213, 171, 0.4) 85%,
+    rgba(235, 213, 171, 0.05) 100%
+  );
+  transform: translateX(-50%);
+}
+
+/* Role Item Positioning */
+.timeline-role-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  margin-bottom: 3.5rem;
+}
+
+.timeline-role-item.item-left {
+  justify-content: flex-start;
+}
+
+.timeline-role-item.item-right {
+  justify-content: flex-end;
+}
+
+/* Node Marker */
+.timeline-node-marker {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0d0f0d;
+  border: 2px solid var(--accent-gold, #ebd5ab);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  box-shadow: 0 0 20px rgba(235, 213, 171, 0.25);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.timeline-role-item:hover .timeline-node-marker {
+  transform: translate(-50%, -50%) scale(1.15);
+  box-shadow: 0 0 30px rgba(235, 213, 171, 0.45);
+}
+
+.node-number {
+  font-family: var(--font-sans, monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-gold, #ebd5ab);
+}
+
+/* Role Glass Card */
+.role-glass-card {
+  width: 44%;
+  background: rgba(14, 17, 14, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 1.75rem 2rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.5s ease;
+  position: relative;
+}
+
+.timeline-role-item:hover .role-glass-card {
+  transform: translateY(-6px);
+  border-color: rgba(235, 213, 171, 0.35);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(235, 213, 171, 0.1);
+}
+
+.role-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.role-genre-badge {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  border: 1px solid;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.role-index {
+  font-family: var(--font-sans, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  color: #666;
+}
+
+.role-title-text {
+  font-family: var(--font-display, serif);
+  font-size: 1.4rem;
+  color: var(--text-primary, #fff);
+  margin: 0 0 0.75rem 0;
+  letter-spacing: 0.5px;
+}
+
+.role-desc-text {
+  font-size: 0.95rem;
+  color: var(--text-secondary, #bbb);
+  line-height: 1.65;
+  font-weight: 300;
+  margin: 0;
+}
+
+/* ───────────────────────────────────────────────────────────── */
+/* Actor's Truth Workshop Section                                */
+/* ───────────────────────────────────────────────────────────── */
+
 .actors-truth-section {
-  margin-top: 4rem;
+  margin-top: 4.5rem;
   padding-top: 3.5rem;
   border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
 }
@@ -326,7 +508,26 @@
   to { opacity: 1; }
 }
 
-/* Mobile Responsive Optimization (Clean & Undistorted) */
+/* Mobile Responsive Optimization for Timeline & About */
+@media (max-width: 900px) {
+  .timeline-central-line {
+    left: 24px;
+  }
+  
+  .timeline-role-item {
+    justify-content: flex-start !important;
+    padding-left: 60px;
+  }
+  
+  .timeline-node-marker {
+    left: 24px;
+  }
+  
+  .role-glass-card {
+    width: 100%;
+  }
+}
+
 @media (max-width: 768px) {
   .about-grid {
     grid-template-columns: 1fr;

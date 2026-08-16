@@ -1,81 +1,82 @@
-.section-header {
-  margin-bottom: 6rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+/* Headshots.css */
+
+.headshots-section {
+  padding-bottom: 5rem;
 }
 
-/* ── Masonry grid ── */
-.headshot-grid {
+/* Aspect-Preserving Column Masonry (Zero Cropping) */
+.portrait-masonry-container {
   column-count: 3;
   column-gap: 1.5rem;
   width: 100%;
-  box-sizing: border-box;  
+  box-sizing: border-box;
 }
 
-.headshot-card {
-  break-inside: avoid;        /* Prevents column breaks mid-card */
-  page-break-inside: avoid;   /* Legacy Safari fallback */
-  display: inline-block;      /* ← KEY FIX: makes column layout honour break-inside correctly */
+.portrait-masonry-card {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  display: inline-block;
   width: 100%;
   margin-bottom: 1.5rem;
-   box-sizing: border-box;   
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.portrait-card-frame {
   position: relative;
   overflow: hidden;
-  background: var(--bg-secondary);
+  background: var(--bg-tertiary, #121412);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border-radius: 4px;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.4s ease;
 }
 
-.headshot-card img {
+.portrait-masonry-card:hover .portrait-card-frame {
+  transform: translateY(-6px);
+  border-color: rgba(235, 213, 171, 0.4);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(235, 213, 171, 0.15);
+}
+
+/* KEY FIX: height: auto + display: block + object-fit: contain guarantees NO cropping! */
+.portrait-card-frame img {
   width: 100%;
-  max-width: 100%;
   height: auto;
   display: block;
-  object-fit: contain;        /* ← prevents overflow if image is wider than column */
-  transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  object-fit: contain;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.headshot-card:hover img {
+.portrait-masonry-card:hover .portrait-card-frame img {
   transform: scale(1.04);
 }
 
-/* ── Overlay ── */
-.headshot-overlay {
+.portrait-hover-glow {
   position: absolute;
-  inset: 0;                   /* Shorthand for top/right/bottom/left: 0 */
-  background: linear-gradient(
-    180deg,
-    rgba(8, 10, 8, 0) 60%,
-    rgba(8, 10, 8, 0.9) 100%
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(235, 213, 171, 0.05) 0%,
+    rgba(4, 5, 4, 0.3) 100%
   );
-  display: flex;
-  align-items: flex-end;
-  padding: 2rem;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
 }
 
-.headshot-card:hover .headshot-overlay {
+.portrait-masonry-card:hover .portrait-hover-glow {
   opacity: 1;
 }
 
-.portrait-num {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 2px;
-  color: var(--text-primary);
-  text-transform: uppercase;
-}
-
-/* ── Responsive ── */
+/* Responsive */
 @media (max-width: 1024px) {
-  .headshot-grid {
+  .portrait-masonry-container {
     column-count: 2;
+    column-gap: 1.25rem;
   }
 }
 
 @media (max-width: 600px) {
-  .headshot-grid {
+  .portrait-masonry-container {
     column-count: 1;
   }
 }

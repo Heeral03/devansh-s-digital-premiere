@@ -28,45 +28,6 @@ const films = [
   },
 ];
 
-const reels = [
-  {
-    id: 'yodha-mind',
-    num: '04',
-    instaId: 'Dbv8UFZobdp',
-    tag: 'Yodha Mind Collaboration',
-    title: 'Yodha Mind Reel',
-    badge: 'Yodha Mind Collab',
-    permalink: 'https://www.instagram.com/p/Dbv8UFZobdp/',
-  },
-  {
-    id: 'bigbreak-1',
-    num: '05',
-    instaId: 'DbscgyFzn1c',
-    tag: 'BigBreak India',
-    title: 'BigBreak Spotlight I',
-    badge: 'BigBreak India',
-    permalink: 'https://www.instagram.com/p/DbscgyFzn1c/',
-  },
-  {
-    id: 'bigbreak-2',
-    num: '06',
-    instaId: 'DbvaJ2mzsYT',
-    tag: 'BigBreak India',
-    title: 'BigBreak Spotlight II',
-    badge: 'BigBreak India',
-    permalink: 'https://www.instagram.com/p/DbvaJ2mzsYT/',
-  },
-  {
-    id: 'featured-monologue',
-    num: '07',
-    instaId: 'DEAiBtGSiGM',
-    tag: 'Featured Monologue',
-    title: 'Digital Performance Reel',
-    badge: 'Performance Reel',
-    permalink: 'https://www.instagram.com/p/DEAiBtGSiGM/',
-  },
-];
-
 const FilmsReels = () => {
   const [filmIndex, setFilmIndex] = useState(0);
 
@@ -130,11 +91,8 @@ const FilmsReels = () => {
             </button>
           </div>
 
+          {/* Clean Pagination Dots (Text Monologue Buttons Removed) */}
           <div className="stage-navigation-footer">
-            <button className="stage-text-btn" onClick={handlePrevFilm}>
-              ← PREV MONOLOGUE
-            </button>
-
             <div className="stage-dots-group">
               {films.map((film, idx) => (
                 <button
@@ -145,53 +103,6 @@ const FilmsReels = () => {
                 />
               ))}
             </div>
-
-            <button className="stage-text-btn" onClick={handleNextFilm}>
-              NEXT MONOLOGUE →
-            </button>
-          </div>
-        </div>
-
-        {/* Section Divider */}
-        <div className="films-divider fade-up">
-          <span className="films-divider-label">Instagram Reels &amp; Collaborations</span>
-        </div>
-
-        {/* 4-Card Horizontal Reel Carousel Grid */}
-        <div className="reels-horizontal-container fade-up">
-          <div className="reels-horizontal-track">
-            {reels.map((r) => (
-              <div key={r.id} className="reel-mini-card">
-                <div className="reel-mini-header">
-                  <span className="reel-mini-num">{r.num}</span>
-                  <div className="reel-mini-titles">
-                    <span className="reel-mini-tag">{r.badge}</span>
-                    <h4 className="reel-mini-title">{r.title}</h4>
-                  </div>
-                </div>
-
-                <div className="reel-mini-embed">
-                  <iframe
-                    src={`https://www.instagram.com/reel/${r.instaId}/embed/`}
-                    title={r.title}
-                    className="instagram-iframe-mini"
-                    scrolling="no"
-                    allowTransparency="true"
-                  />
-                </div>
-
-                <div className="reel-mini-footer">
-                  <a 
-                    href={r.permalink} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="reel-mini-btn"
-                  >
-                    Instagram ↗
-                  </a>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
 
