@@ -127,10 +127,7 @@ const Work = () => {
         
         {/* Section Header */}
         <div className="section-header fade-up" style={{ textAlign: 'center', marginBottom: '3rem' }}>
-          <h2 className="section-title">THE STAGE</h2>
-          <p className="section-subtitle">
-            Theatre is a living, breathing entity. The energy exchanged in the room cannot be faked.
-          </p>
+          
         </div>
 
         {/* 1. Stage Performance Recordings (Carousel Stage matching Films) */}

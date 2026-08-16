@@ -14,13 +14,14 @@ const VALID_SECTIONS = ['home', 'about', 'showreel', 'headshots', 'films', 'work
 
 const getInitialSection = () => {
   if (typeof window !== 'undefined') {
+    try {
+      localStorage.removeItem('devansh_active_section');
+    } catch (e) {
+      // Ignore storage restrictions
+    }
     const hash = window.location.hash.replace('#', '').toLowerCase();
     if (VALID_SECTIONS.includes(hash)) {
       return hash;
-    }
-    const saved = localStorage.getItem('devansh_active_section');
-    if (saved && VALID_SECTIONS.includes(saved)) {
-      return saved;
     }
   }
   return 'home';
@@ -33,14 +34,13 @@ function App() {
     if (!VALID_SECTIONS.includes(section)) return;
     setActiveSection(section);
     try {
-      localStorage.setItem('devansh_active_section', section);
       if (section === 'home') {
         window.history.replaceState(null, '', window.location.pathname);
       } else {
         window.history.replaceState(null, '', `#${section}`);
       }
     } catch (e) {
-      console.warn('Storage or history update restricted:', e);
+      console.warn('History update restricted:', e);
     }
   };
 
@@ -67,10 +67,8 @@ function App() {
       const hash = window.location.hash.replace('#', '').toLowerCase();
       if (VALID_SECTIONS.includes(hash)) {
         setActiveSection(hash);
-        localStorage.setItem('devansh_active_section', hash);
       } else if (!hash) {
         setActiveSection('home');
-        localStorage.setItem('devansh_active_section', 'home');
       }
     };
 
