@@ -19,7 +19,7 @@ const Showreel = () => {
         <div className="showreel-stage fade-up">
           <div className="showreel-player-wrapper">
             <iframe
-              src="https://www.youtube.com/embed/JNMSnsb30Q4?controls=1&showinfo=0&rel=0"
+              src="https://youtu.be/AKUaGAfUoHk?si=iOPCZjduqXbZ6Ina"
               title="Introduction — Self-Tape"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen

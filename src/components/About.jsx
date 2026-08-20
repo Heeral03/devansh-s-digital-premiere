@@ -120,7 +120,7 @@ const About = () => {
             </button>
             <div className="modal-video-wrapper">
               <iframe
-                src="https://www.youtube.com/embed/JNMSnsb30Q4?autoplay=1"
+                src="https://www.youtube.com/embed/AKUaGAfUoHk?autoplay=1"
                 title="Devansh Pareek Introduction Video"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen

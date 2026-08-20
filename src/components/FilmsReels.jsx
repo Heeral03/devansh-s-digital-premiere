@@ -26,6 +26,30 @@ const films = [
     title: 'Unreleased Monologue',
     desc: 'A raw, unpolished performance held back until now.',
   },
+  {
+    id: 'missed-call',
+    ytId: 'btycjL05xGo',
+    num: '04',
+    tag: 'Dramatic Short',
+    title: 'Missed Call !',
+    desc: 'A dramatic piece exploring subtle tension, raw emotion, and unresolved connections.',
+  },
+  {
+    id: 'placement-season',
+    ytId: 'D8ZD15NML7U',
+    num: '05',
+    tag: 'Contemporary Drama',
+    title: 'Placement Season',
+    desc: 'A realistic narrative on the pressures, anxieties, and unwritten realities of engineering college placements.',
+  },
+  {
+    id: 'we-are-all-broken',
+    ytId: 'LWF7ijSbgKs',
+    num: '06',
+    tag: 'Poetic Performance',
+    title: 'We Are All Broken',
+    desc: 'A deep emotional exploration of vulnerability, inner scars, and finding light through performance.',
+  },
 ];
 
 const FilmsReels = () => {
@@ -50,7 +74,7 @@ const FilmsReels = () => {
         <div className="centered-monologue-stage fade-up">
           <div className="stage-info-header">
             <div className="stage-meta-badge">
-              <span className="stage-num">{currentFilm.num} / 0{films.length}</span>
+              <span className="stage-num">{currentFilm.num} / {String(films.length).padStart(2, '0')}</span>
               <span className="stage-tag">{currentFilm.tag}</span>
             </div>
 
