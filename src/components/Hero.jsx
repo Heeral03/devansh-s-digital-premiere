@@ -7,6 +7,18 @@ const Hero = ({ onNavigateSection }) => {
   const [loopNum, setLoopNum] = useState(0);
   const [typingSpeed, setTypingSpeed] = useState(100);
 
+  // The photo drifts against the mouse
+  useEffect(() => {
+    const el = document.getElementById('hero');
+    if (!el || !window.matchMedia('(pointer: fine)').matches) return;
+    const move = (e) => {
+      el.style.setProperty('--px', (e.clientX / innerWidth - 0.5).toFixed(3));
+      el.style.setProperty('--py', (e.clientY / innerHeight - 0.5).toFixed(3));
+    };
+    el.addEventListener('pointermove', move, { passive: true });
+    return () => el.removeEventListener('pointermove', move);
+  }, []);
+
   const words = ['an Actor.', 'a Performer.', 'an Artist.'];
 
   useEffect(() => {
@@ -45,10 +57,10 @@ const Hero = ({ onNavigateSection }) => {
 
       <div className="hero-content z-10">
         
-        <h1 className="hero-title fade-up" style={{ transitionDelay: '0.1s' }}>
+        <h1 className="hero-title fade-up" style={{ animationDelay: '0.05s' }}>
           Devansh Pareek.
         </h1>
-        <p className="hero-subtitle fade-up" style={{ transitionDelay: '0.2s' }}>
+        <p className="hero-subtitle fade-up" style={{ animationDelay: '0.1s' }}>
           I am <span className="typing-text">{text}</span>
           <span className="cursor">|</span>
         </p>
@@ -56,16 +68,16 @@ const Hero = ({ onNavigateSection }) => {
 
       <div className="hero-visual z-0 fade-up">
         <img
-          src="/devansh/Headshots/hero.jpeg"
+          src="/img/full/Headshots/hero.webp"
+          fetchpriority="high"
           alt="Devansh Pareek"
           className="hero-image"
         />
         <div className="hero-gradient"></div>
       </div>
 
-      <div className="explore-hint fade-up" style={{ transitionDelay: '0.6s' }}>
-        <span>Use top menu bar to explore sections</span>
-      </div>
+      
+        
     </section>
   );
 };

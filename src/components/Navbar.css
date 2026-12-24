@@ -15,8 +15,6 @@
 .navbar-header.scrolled {
   height: 70px;
   background: rgba(8, 10, 8, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -137,7 +135,6 @@
   .navbar-header {
     height: 70px;
     background: rgba(8, 10, 8, 0.92);
-    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
   }
 }

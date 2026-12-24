@@ -1,4 +1,5 @@
 import React from 'react';
+import YouTube from './YouTube';
 import './Showreel.css';
 
 const Showreel = () => {
@@ -18,14 +19,7 @@ const Showreel = () => {
         {/* Single cinematic player */}
         <div className="showreel-stage fade-up">
           <div className="showreel-player-wrapper">
-            <iframe
-              src="https://youtu.be/AKUaGAfUoHk?si=iOPCZjduqXbZ6Ina"
-              title="Introduction — Self-Tape"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              loading="lazy"
-              className="showreel-iframe"
-            />
+            <YouTube id="AKUaGAfUoHk" title="Introduction — Self-Tape" />
             <span className="corner tl" />
             <span className="corner tr" />
             <span className="corner bl" />

@@ -1,5 +1,4 @@
 /* src/index.css */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
 
 :root {
   --bg-primary: #080A08;     /* Almost Black with Olive tint */
@@ -129,14 +128,11 @@ body {
 
 /* Reveal Animations */
 .fade-up {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+  animation: fadeUp 0.45s cubic-bezier(0.25, 1, 0.5, 1) backwards;
 }
 
-.fade-up.reveal {
-  opacity: 1;
-  transform: translateY(0);
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
 }
 
 /* Global Image styling */

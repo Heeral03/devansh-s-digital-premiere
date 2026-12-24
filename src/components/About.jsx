@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import LightboxModal from './LightboxModal';
+import InstagramReel from './InstagramReel';
 import './About.css';
+import { full } from '../images';
 
 const workshopPhotos = [
   { id: 'saurabh', type: 'portrait', src: '/devansh/ActorsTruth/Saurabh.jpeg' },
@@ -16,12 +18,27 @@ const mainBioPhoto = {
   src: '/devansh/Headshots/FK004457.JPG'
 };
 
+const ROT = ['-5deg', '3deg', '-2deg', '5deg', '-4deg'];
+const DY = ['0px', '22px', '-10px', '16px', '4px'];
+
 const allAboutPhotos = [mainBioPhoto, ...workshopPhotos];
 
 const About = () => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [showIntroVideo, setShowIntroVideo] = useState(false);
+
+  // The portrait drifts against the mouse
+  useEffect(() => {
+    const el = document.querySelector('.about-hero');
+    if (!el || !window.matchMedia('(pointer: fine)').matches) return;
+    const move = (e) => {
+      el.style.setProperty('--px', (e.clientX / innerWidth - 0.5).toFixed(3));
+      el.style.setProperty('--py', (e.clientY / innerHeight - 0.5).toFixed(3));
+    };
+    el.addEventListener('pointermove', move, { passive: true });
+    return () => el.removeEventListener('pointermove', move);
+  }, []);
 
   const openLightboxForPhoto = (photoObj) => {
     const idx = allAboutPhotos.findIndex((p) => p.id === photoObj.id);
@@ -30,72 +47,97 @@ const About = () => {
   };
 
   return (
-    <section id="about" className="section bg-secondary">
-      <div className="container">
+    <section id="about" className="about-section">
+      <div className="about-page">
 
-        <div className="about-grid">
-          <div 
-            className="about-image-col fade-up"
+        <div className="about-hero">
+          <button
+            type="button"
+            className="about-photo bleed fade-up"
+            aria-label="Enlarge portrait of Devansh Pareek"
             onClick={() => openLightboxForPhoto(mainBioPhoto)}
-            style={{ cursor: 'pointer' }}
           >
-            <img
-              src={mainBioPhoto.src}
-              alt="Devansh Pareek"
-              className="about-image"
-            />
-          </div>
+            <img src={full(mainBioPhoto.src)} alt="Devansh Pareek" />
+          </button>
 
-          <div className="about-text-col fade-up" style={{ transitionDelay: '0.2s' }}>
-            <h2 className="section-title">
-              About Me
-            </h2>
-
-            <div className="about-body">
+          <div className="about-copy fade-up" style={{ animationDelay: '0.08s' }}>
+           
+            <h2 className="page-title">About me.</h2>
+            <p className="about-lede" aria-label="Driven by absolute surrender to the craft.">
+              {'Driven by absolute surrender to the craft.'.split(' ').map((w, i) => (
+                <span key={i} aria-hidden="true" style={{ animationDelay: `${0.25 + i * 0.12}s` }}>{w}{' '}</span>
+              ))}
+            </p>
+            <div className="about-body-text">
               <p>
                 I am an actor driven by absolute surrender to the craft—whether embodying complex dramatic roles or leading raw ensemble performances.
               </p>
-              <p>
-                As Coordinator of <strong>Rendition</strong> (my college's premier acting club), I focus on shaping powerful narratives, directing energy, and pushing creative boundaries.
-              </p>
-
-              <div className="about-actions">
-                <button 
-                  onClick={() => setShowIntroVideo(true)} 
-                  className="btn btn-primary intro-video-btn"
-                >
-                  ▶ Watch Introduction Video
-                </button>
-              </div>
+              
             </div>
 
+
+            <button type="button" onClick={() => setShowIntroVideo(true)} className="intro-video-btn">
+              <span aria-hidden="true">▶</span> Watch introduction video
+            </button>
           </div>
         </div>
 
-        {/* Unlabeled Photo Collage Section */}
-        <div className="actors-truth-section fade-up">
-          <div className="actors-truth-header">
-            <span className="actors-truth-badge">TRAINING</span>
-            <h3 className="actors-truth-title">
-              The Actor's Truth Workshop
-            </h3>
-            <p className="actors-truth-desc">
-              I recently attended the intensive acting workshop by <strong>The Actor's Truth</strong>, led by mentor <strong>Saurabh Sachdeva</strong>—focused on breaking inhibitions, discovering raw emotional truthfulness, and mastering character embodiment.
+        <div className="latest fade-up">
+          <div className="latest-main">
+            <span className="about-kicker">Latest</span>
+            <h3 className="training-title">First round, cleared.</h3>
+            <p className="latest-lead">
+              I have cleared the first screening round of the <strong>Juilliard MFA</strong>.
+            </p>
+            <p className="latest-note">
+              I also create content on Instagram,{' '}
+              <a href="https://www.instagram.com/pareekshares_/" target="_blank" rel="noreferrer">@pareekshares_ ↗</a>
+            </p>
+            <InstagramReel permalink="https://www.instagram.com/reel/DgLLljKTeze/" />
+          </div>
+
+          <div className="collage">
+            <figure className="postcard">
+              <img src={full('/devansh/About/juilliard.png')} alt="The Juilliard School building at dusk, New York" />
+            </figure>
+            <figure className="print">
+              <img src={full('/devansh/About/devansh.png')} alt="Devansh Pareek" />
+            </figure>
+            <svg className="stamp" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path id="stampRing" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0" />
+              </defs>
+              <circle cx="60" cy="60" r="57" className="stamp-disc" />
+              <circle cx="60" cy="60" r="55" className="stamp-line" />
+              <text className="stamp-text">
+                <textPath href="#stampRing" textLength="262" lengthAdjust="spacing">JUILLIARD MFA · ROUND ONE ·</textPath>
+              </text>
+              <path d="M46 61 l10 10 l19 -22" className="stamp-check" />
+            </svg>
+          </div>
+        </div>
+
+        <div className="training fade-up">
+          <div className="training-text">
+          
+            <h3 className="training-title">The Actor’s Truth Workshop</h3>
+            <p className="training-desc">
+              I recently attended the intensive acting workshop by <strong>The Actor’s Truth</strong>, led by mentor <strong>Saurabh Sachdeva</strong>—focused on breaking inhibitions, discovering raw emotional truthfulness, and mastering character embodiment.
             </p>
           </div>
 
-          {/* Seamless Aspect-Ratio Aware Photo Collage */}
-          <div className="workshop-collage-grid">
-            {workshopPhotos.map((photo) => (
-              <div 
-                key={photo.id} 
-                className={`collage-item type-${photo.type} item-${photo.id}`}
+          <div className="bento">
+            {workshopPhotos.map((photo, i) => (
+              <button
+                type="button"
+                key={photo.id}
+                className={`bento-item bento-${photo.id}`}
+                style={{ '--rot': ROT[i], '--dy': DY[i] }}
+                aria-label="Enlarge workshop photo"
                 onClick={() => openLightboxForPhoto(photo)}
-                style={{ cursor: 'pointer' }}
               >
-                <img src={photo.src} alt="Actor's Truth Workshop" loading="lazy" />
-                <div className="collage-overlay" />
-              </div>
+                <img src={full(photo.src)} alt="The Actor’s Truth workshop" loading="lazy" />
+              </button>
             ))}
           </div>
         </div>
@@ -105,7 +147,7 @@ const About = () => {
       {/* Viewport-Fixed Reusable Lightbox Modal */}
       <LightboxModal
         isOpen={lightboxOpen}
-        images={allAboutPhotos}
+        images={allAboutPhotos.map((p) => ({ ...p, src: full(p.src) }))}
         currentIndex={lightboxIndex}
         onClose={() => setLightboxOpen(false)}
         onNavigate={(newIdx) => setLightboxIndex(newIdx)}
@@ -115,7 +157,7 @@ const About = () => {
       {showIntroVideo && ReactDOM.createPortal(
         <div className="workshop-modal-backdrop" onClick={() => setShowIntroVideo(false)}>
           <div className="intro-video-modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="workshop-modal-close" onClick={() => setShowIntroVideo(false)}>
+            <button type="button" aria-label="Close video" className="workshop-modal-close" onClick={() => setShowIntroVideo(false)}>
               ✕
             </button>
             <div className="modal-video-wrapper">

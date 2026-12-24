@@ -206,3 +206,14 @@
 .modal-close:hover {
   color: var(--text-primary);
 }
+
+/* Mouse parallax */
+.hero-image {
+  translate: calc(var(--px, 0) * -22px) calc(var(--py, 0) * -14px);
+  transition: translate 0.4s ease-out;
+}
+
+.hero-content {
+  translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px);
+  transition: translate 0.4s ease-out;
+}

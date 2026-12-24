@@ -8,6 +8,7 @@ import FilmsReels from './components/FilmsReels';
 import Work from './components/Work';
 import Gallery from './components/Gallery';
 import Contact from './components/Contact';
+import Spotlight from './components/Spotlight';
 import './App.css';
 
 const VALID_SECTIONS = ['home', 'about', 'showreel', 'headshots', 'films', 'work', 'gallery', 'contact'];
@@ -44,22 +45,30 @@ function App() {
     }
   };
 
+
+  // Cards lean toward the mouse: any element with data-tilt
+  useEffect(() => {
+    let current = null;
+    const reset = (el) => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
+    const move = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const el = e.target.closest && e.target.closest('[data-tilt]');
+      if (current && current !== el) reset(current);
+      current = el;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--ry', `${(px * 10).toFixed(2)}deg`);
+      el.style.setProperty('--rx', `${(-py * 10).toFixed(2)}deg`);
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => window.removeEventListener('pointermove', move);
+  }, []);
+
   useEffect(() => {
     // Scroll window/overlay to top when section changes
     window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('reveal');
-        }
-      });
-    }, { threshold: 0.05 });
-
-    const elements = document.querySelectorAll('.fade-up');
-    elements.forEach(el => observer.observe(el));
-
-    return () => elements.forEach(el => observer.unobserve(el));
   }, [activeSection]);
 
   useEffect(() => {
@@ -117,6 +126,8 @@ function App() {
 
   return (
     <div className="app-container">
+      <Spotlight />
+      {activeSection === 'home' && <div className="page-line" aria-hidden="true" />}
       <Navbar activeSection={activeSection} onSelectSection={handleSelectSection} />
       
       <main>
@@ -126,15 +137,6 @@ function App() {
           <div className="section-overlay">
             <div className="section-content-body">
               {renderSectionComponent()}
-            </div>
-
-            <div className="section-footer-bar">
-              <button 
-                className="back-to-home-btn"
-                onClick={() => handleSelectSection('home')}
-              >
-                ← Back to Main
-              </button>
             </div>
           </div>
         )}
