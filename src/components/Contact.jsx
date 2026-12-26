@@ -30,7 +30,7 @@ const Contact = () => (
           className="contact-link"
         >
           <span className="link-label">EMAIL</span>
-          <span className="link-value">devpareek2004@gmail.com</span>
+          <span className="link-value">pareekworks@gmail.com</span>
         </a>
       </div>
     </div>
