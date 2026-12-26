@@ -26,7 +26,7 @@ const Contact = () => (
           <span className="link-value">@pareekshares_</span>
         </a>
         <a 
-          href="mailto:devpareek2004@gmail.com" 
+          href="mailto:pareekworks@gmail.com" 
           className="contact-link"
         >
           <span className="link-label">EMAIL</span>

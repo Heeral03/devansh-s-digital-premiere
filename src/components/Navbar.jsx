@@ -115,12 +115,12 @@ const Navbar = ({ activeSection = 'home', onSelectSection }) => {
 
           <div className="mobile-overlay-footer">
             <a 
-              href="https://www.instagram.com/pareekdevansh_" 
+              href="https://www.instagram.com/pareekshares_/" 
               target="_blank" 
               rel="noreferrer"
               className="mobile-social"
             >
-              INSTAGRAM @pareekdevansh_
+              INSTAGRAM @pareekshares_
             </a>
           </div>
         </div>
